@@ -29,9 +29,28 @@ class _HomeViewState extends State<HomeView> {
 
   List<Planet> get planets => PlanetsData.planets;
 
+  void _previousPlanet() {
+    if (_currentIndex == 0) return;
+
+    _pageController.previousPage(
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.linear,
+    );
+  }
+
+  void _nextPlanet() {
+    if (_currentIndex >= planets.length - 1) return;
+
+    _pageController.nextPage(
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.linear,
+    );
+  }
+
   @override
-  void initState() {
-    super.initState();
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
   }
 
   @override
@@ -84,29 +103,5 @@ class _HomeViewState extends State<HomeView> {
         ],
       ),
     );
-  }
-
-  void _previousPlanet() {
-    if (_currentIndex == 0) return;
-
-    _pageController.previousPage(
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.linear,
-    );
-  }
-
-  void _nextPlanet() {
-    if (_currentIndex >= planets.length - 1) return;
-
-    _pageController.nextPage(
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.linear,
-    );
-  }
-
-  @override
-  void dispose() {
-    _pageController.dispose();
-    super.dispose();
   }
 }
